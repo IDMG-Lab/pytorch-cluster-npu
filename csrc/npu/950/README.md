@@ -61,9 +61,25 @@ and nondefault streams.
 Performance follows the eight uploaded pyg-lib benchmark shapes with int32,
 20 warmups and 100 measured iterations. The threshold is
 `historical_CPU_ms / NPU_public_wall_ms >= 0.2`. The recorded 950 run achieved
-a mean ratio of 18.68 and a minimum of 3.46. Hardware profiling separately
+a geometric mean of 10.411, an arithmetic mean of 18.68 and a minimum of 3.462;
+all eight cases reached both 0.2 and 0.4. Hardware profiling separately
 counts six device kernels per invocation. Historical CPU logs lack input
 seeds/hashes, so they do not establish identical random inputs on both sides.
+
+| Case | (N, E, Q) | CPU ms | 950 interface ms | 950 device ms | Ratio |
+|---:|---|---:|---:|---:|---:|
+| 0 | (65536, 4194304, 6400) | 2.292626 | 0.616343 | 0.054568 | 3.720 |
+| 1 | (65536, 16777216, 6400) | 5.074346 | 0.818399 | 0.132355 | 6.200 |
+| 2 | (65536, 2097152, 32768) | 9.317874 | 0.483992 | 0.135675 | 19.252 |
+| 3 | (65536, 2097152, 57600) | 4.587184 | 0.592493 | 0.225505 | 7.742 |
+| 4 | (65536, 2097152, 65536) | 3.315235 | 0.635258 | 0.252300 | 5.219 |
+| 5 | (65536, 2097152, 6400) | 1.330157 | 0.384185 | 0.041850 | 3.462 |
+| 6 | (1000000, 8388608, 100000) | 11.919088 | 0.161691 | 0.106283 | 73.715 |
+| 7 | (1000000, 1048576, 100000) | 3.807254 | 0.126351 | 0.051922 | 30.132 |
+
+Machine-readable copies live in `Test/performance/results/subgraph950_cases.json`
+and `Test/precision/results/subgraph950.json`; `Test/README.md` holds the
+report-level summary. The device-side column is not used for pass/fail.
 
 The implementation was tested on Ascend950PR_9579 with CANN 9.0.0 beta.2,
 PyTorch 2.7.1 and torch_npu 2.7.1.post8. The 910B path and backend coexistence have also been checked separately;

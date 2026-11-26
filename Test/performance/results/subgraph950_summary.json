@@ -1,0 +1,14 @@
+{
+  "op": "subgraph",
+  "device": "Ascend950PR_9579",
+  "cases": 8,
+  "passed": 8,
+  "required_relative_performance": 0.2,
+  "min_relative_performance": 3.46228249411091,
+  "max_relative_performance": 73.71522224489922,
+  "geometric_mean_relative_performance": 10.410534861525985,
+  "arithmetic_mean_relative_performance": 18.680367918728408,
+  "cases_ge_0_1": 8,
+  "cases_ge_0_4": 8,
+  "scope": "950 subgraph only. Not part of the 84-case 910B main matrix; threshold differs (>=0.2 here vs >=0.1 on 910B)."
+}
